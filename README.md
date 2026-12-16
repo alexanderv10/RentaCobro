@@ -42,6 +42,15 @@ insert into public.profiles (id, role, display_name)
 values ('TENANT_USER_ID', 'tenant', 'Nombre del inquilino');
 ```
 
+#### Crear inquilinos desde el panel
+
+1. Ejecuta [create-tenant-profile.sql](supabase/create-tenant-profile.sql) en el SQL Editor después de aplicar el esquema. El disparador crea el perfil `tenant` en la misma transacción que la cuenta.
+2. Despliega la función desde la raíz del proyecto con `supabase functions deploy create-tenant --project-ref TU_PROJECT_REF --no-verify-jwt`. La función valida el token con Supabase Auth y comprueba el rol en `profiles` antes de crear la cuenta. Usa la clave de servicio del entorno de Supabase.
+3. En **Edge Functions → Secrets**, configura `APP_ORIGINS` con los orígenes permitidos separados por comas y sin barra final. El valor predeterminado permite `http://127.0.0.1:5174` y `http://127.0.0.1:5173`. Incluye el origen de Vercel cuando habilites el formulario en producción.
+4. En el panel de administrador, abre **Inquilinos → Nuevo inquilino** e ingresa el nombre, la cédula de 10 dígitos y la contraseña inicial. Una vez creada la cuenta, usa **Asignar** en la tarjeta del departamento.
+
+El inquilino inicia sesión con la cédula y la contraseña. Supabase Auth usa un alias de correo interno derivado de la cédula, sin buzón para recuperación por correo. Las cuentas existentes pueden seguir entrando con su correo original.
+
 Tambien puedes crear una propiedad por SQL si lo necesitas:
 
 ```sql
