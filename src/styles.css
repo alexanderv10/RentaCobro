@@ -35,12 +35,161 @@ textarea {
   @apply focus-ring h-12 w-full rounded-lg border border-graphite/15 bg-white/80 px-3 text-base font-semibold text-graphite shadow-sm transition placeholder:text-taupe/70 hover:border-graphite/25;
 }
 
+.input.login-input {
+  @apply rounded-xl pl-11;
+}
+
+.input.login-input-password {
+  @apply pr-14;
+}
+
 .app-shell {
   @apply min-h-screen bg-transparent text-graphite;
 }
 
+.login-brand {
+  background-image:
+    radial-gradient(ellipse at bottom right, #6e5b5b, transparent 72%);
+}
+
+.brand-mark {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #211f1e;
+}
+
+.brand-mark img {
+  position: absolute;
+  width: 250%;
+  max-width: none;
+  left: -75%;
+  top: -55%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .session-loading-bar {
+    animation: session-loading 1.35s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes session-loading {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+
+.login-brand::before,
+.login-brand::after {
+  position: absolute;
+  z-index: -1;
+  right: -4rem;
+  bottom: -13rem;
+  width: clamp(15rem, 31vw, 36rem);
+  height: clamp(23rem, 44vw, 48rem);
+  border: 1px solid rgb(228 213 183 / 25%);
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  content: '';
+  pointer-events: none;
+}
+
+.login-brand::before {
+  box-shadow:
+    0 0 0 2rem rgb(167 138 127 / 13%),
+    0 0 0 2.05rem rgb(228 213 183 / 16%),
+    0 0 0 4rem rgb(167 138 127 / 9%),
+    0 0 0 4.05rem rgb(228 213 183 / 12%);
+}
+
+.login-brand::after {
+  right: -8rem;
+  bottom: -18rem;
+  background: repeating-linear-gradient(90deg, transparent 0 21px, rgb(228 213 183 / 16%) 21px 22px);
+  mask-image: linear-gradient(145deg, transparent, black);
+}
+
+@media (max-width: 767px) {
+  .login-page {
+    grid-template-rows: auto 1fr;
+  }
+}
+
 .glass-panel {
-  @apply rounded-lg border border-white/50 bg-white/45 shadow-soft backdrop-blur;
+  @apply rounded-2xl border border-graphite/10 bg-[#faf6ee] shadow-sm;
+  box-shadow: 0 1px 2px rgb(63 58 58 / 6%), 0 6px 18px rgb(63 58 58 / 4%);
+}
+
+.dashboard-shell {
+  background-color: #f3ebdc;
+  background-image:
+    radial-gradient(ellipse at 18% 0%, #faf6ee 0%, transparent 65%),
+    repeating-linear-gradient(0deg, rgb(110 91 91 / 5%) 0 1px, transparent 1px 5px),
+    linear-gradient(150deg, #f5eee2 15%, #e4d5b7 100%);
+}
+
+.dashboard-shell > main {
+  position: relative;
+  isolation: isolate;
+}
+
+.dashboard-shell > main::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse 32rem 25rem at calc(100% + 4rem) 6rem,
+    transparent 0 17px,
+    rgb(110 91 91 / 13%) 17px 18px,
+    transparent 18px 34px
+  );
+  mask-image: radial-gradient(ellipse 42rem 30rem at 100% 0%, black, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.dashboard-sidebar {
+  background-image: linear-gradient(160deg, transparent 60%, #6e5b5b);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-sidebar {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a78a7f #3f3a3a;
+  }
+}
+
+.dashboard-nav-item {
+  @apply flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-linen transition hover:bg-linen/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-linen;
+}
+
+.dashboard-nav-item[aria-current='page'] {
+  @apply bg-linen text-graphite;
+}
+
+.dialog-panel {
+  @apply max-h-[calc(100dvh-1.5rem)] w-full overflow-y-auto rounded-2xl border border-linen bg-[#faf6ee] shadow-lift;
+}
+
+dialog.dialog-panel {
+  margin: auto;
+  max-width: min(28rem, calc(100% - 2rem));
+}
+
+.dialog-panel h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-panel {
+    animation: dialog-enter 180ms ease-out;
+  }
+}
+
+@keyframes dialog-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .section-title {
